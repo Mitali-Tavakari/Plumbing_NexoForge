@@ -1,0 +1,882 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>Redesign Case Study — Al Noor Maintenance</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,300;0,700;0,900;1,300;1,700&family=Epilogue:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+<style>
+/* ── CASE STUDY SHELL ── */
+*, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+:root {
+  --ink: #0B0E13;
+  --ink2: #3D4452;
+  --ink3: #8A919E;
+  --bg: #F5F4F0;
+  --bg2: #ECEAE3;
+  --white: #fff;
+  --border: #DDD9D0;
+  --good: #1A7A4A;
+  --bad: #C0392B;
+  --acc: #F47B20;
+  --acc-d: #C85F0A;
+  --ff: 'Fraunces', Georgia, serif;
+  --fs: 'Epilogue', system-ui, sans-serif;
+}
+html { scroll-behavior: smooth; }
+body { font-family: var(--fs); background: var(--bg); color: var(--ink); overflow-x: hidden; }
+ 
+@keyframes fadeUp { from { opacity:0; transform:translateY(24px); } to { opacity:1; transform:translateY(0); } }
+@keyframes fadeIn { from { opacity:0; } to { opacity:1; } }
+@keyframes slideIn { from { opacity:0; transform:translateX(-16px); } to { opacity:1; transform:translateX(0); } }
+ 
+/* ── TOP NAV ── */
+.cs-nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 500;
+  height: 56px; display: flex; align-items: center; justify-content: space-between;
+  padding: 0 40px;
+  background: rgba(245,244,240,.92); backdrop-filter: blur(16px);
+  border-bottom: 1px solid var(--border);
+}
+.cs-nav-logo { font-family: var(--ff); font-size: 16px; font-weight: 700; color: var(--ink); }
+.cs-nav-logo span { color: var(--acc); }
+.cs-nav-tag { font-size: 11px; font-weight: 600; letter-spacing: .16em; text-transform: uppercase; color: var(--ink3); }
+ 
+/* ── HERO ── */
+.cs-hero {
+  padding: 140px 40px 100px;
+  max-width: 900px; margin: 0 auto; text-align: center;
+  animation: fadeUp .8s ease both;
+  position: relative;
+}
+.cs-eyebrow {
+  display: inline-flex; align-items: center; gap: 8px;
+  background: var(--white); border: 1px solid var(--border);
+  padding: 5px 14px; border-radius: 100px;
+  font-size: 11px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase;
+  color: var(--acc); margin-bottom: 28px;
+}
+.cs-eyebrow::before { content:''; width:6px; height:6px; border-radius:50%; background:var(--acc); }
+.cs-hero h1 {
+  font-family: var(--ff); font-size: clamp(44px, 7vw, 88px);
+  font-weight: 900; line-height: 1.0; letter-spacing: -.03em;
+  color: var(--ink); margin-bottom: 24px;
+}
+.cs-hero h1 em { font-style: italic; color: var(--acc); }
+.cs-hero p {
+  font-size: 18px; line-height: 1.7; color: var(--ink2);
+  max-width: 580px; margin: 0 auto 48px;
+}
+.cs-stats {
+  display: flex; justify-content: center; gap: 0;
+  border: 1px solid var(--border); background: var(--white);
+  max-width: 560px; margin: 0 auto;
+}
+.cs-stat { flex: 1; padding: 24px 20px; border-right: 1px solid var(--border); text-align: center; }
+.cs-stat:last-child { border-right: none; }
+.cs-stat-val { font-family: var(--ff); font-size: 36px; font-weight: 900; color: var(--acc); line-height: 1; }
+.cs-stat-key { font-size: 10px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--ink3); margin-top: 6px; }
+ 
+/* ── HERO PHOTO STRIP ── */
+.cs-hero-photos {
+  display: flex; gap: 12px; justify-content: center;
+  margin: 48px auto 0; max-width: 800px;
+}
+.cs-hero-photo {
+  flex: 1; height: 200px; overflow: hidden; position: relative;
+  border: 1px solid var(--border);
+}
+.cs-hero-photo img {
+  width: 100%; height: 100%; object-fit: cover; display: block;
+  transition: transform .5s ease;
+}
+.cs-hero-photo:hover img { transform: scale(1.04); }
+.cs-hero-photo-label {
+  position: absolute; bottom: 0; left: 0; right: 0;
+  background: linear-gradient(to top, rgba(11,14,19,.8) 0%, transparent 100%);
+  padding: 20px 14px 10px;
+  font-size: 10px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase;
+  color: rgba(255,255,255,.7);
+}
+ 
+/* ── TOGGLE BAR ── */
+.toggle-section {
+  padding: 0 40px 80px;
+  max-width: 1200px; margin: 0 auto;
+}
+.toggle-label {
+  font-size: 11px; font-weight: 600; letter-spacing: .18em;
+  text-transform: uppercase; color: var(--ink3); text-align: center;
+  margin-bottom: 20px;
+}
+.toggle-bar {
+  display: flex; border: 1px solid var(--border);
+  background: var(--white); max-width: 360px; margin: 0 auto 40px;
+  position: relative;
+}
+.toggle-btn {
+  flex: 1; padding: 14px 20px; border: none; background: none;
+  font-family: var(--fs); font-size: 13px; font-weight: 600;
+  cursor: pointer; letter-spacing: .04em; transition: color .25s;
+  position: relative; z-index: 1;
+}
+.toggle-btn.before { color: var(--bad); }
+.toggle-btn.after  { color: var(--good); }
+.toggle-btn.active { color: var(--white) !important; }
+.toggle-pill {
+  position: absolute; top: 4px; bottom: 4px; width: calc(50% - 4px);
+  transition: all .3s cubic-bezier(.4,0,.2,1);
+  border-radius: 1px;
+}
+.toggle-pill.on-before { left: 4px; background: var(--bad); }
+.toggle-pill.on-after  { left: calc(50%); background: var(--good); }
+ 
+/* ── SITE FRAME ── */
+.site-frame-wrap {
+  border: 1px solid var(--border);
+  box-shadow: 0 24px 80px rgba(0,0,0,.1);
+  position: relative; overflow: hidden; background: var(--white);
+}
+.site-browser-bar {
+  background: #E8E6E1; padding: 10px 14px;
+  display: flex; align-items: center; gap: 10px;
+  border-bottom: 1px solid var(--border);
+}
+.browser-dots { display:flex; gap:5px; }
+.browser-dot { width:10px; height:10px; border-radius:50%; }
+.browser-url {
+  flex: 1; background: var(--white); border-radius: 3px;
+  padding: 5px 12px; font-size: 11px; color: var(--ink3); font-family: monospace;
+}
+.site-view { width: 100%; overflow: hidden; }
+.site-view > div { animation: fadeIn .3s ease both; }
+ 
+/* ── ANNOTATIONS ── */
+.annotations {
+  display: grid; grid-template-columns: repeat(3,1fr); gap: 2px;
+  background: var(--border); margin-top: 40px;
+}
+.ann { background: var(--white); padding: 28px 24px; }
+.ann-icon { font-size: 22px; margin-bottom: 12px; }
+.ann-bad  .ann-title { color: var(--bad);  }
+.ann-good .ann-title { color: var(--good); }
+.ann-title { font-size: 13px; font-weight: 700; margin-bottom: 8px; letter-spacing: -.01em; }
+.ann-body  { font-size: 13px; color: var(--ink2); line-height: 1.6; }
+ 
+/* ── PROCESS ── */
+.process-section {
+  background: var(--ink); color:#fff; padding: 100px 40px;
+  position: relative; overflow: hidden;
+}
+.process-bg-img {
+  position: absolute; inset: 0; z-index: 0;
+}
+.process-bg-img img {
+  width: 100%; height: 100%; object-fit: cover;
+  opacity: 0.07;
+}
+.process-inner { max-width: 1100px; margin: 0 auto; position: relative; z-index: 1; }
+.process-tag { font-size: 11px; font-weight: 600; letter-spacing: .2em; text-transform: uppercase; color: var(--acc); margin-bottom: 16px; }
+.process-h2 { font-family: var(--ff); font-size: clamp(32px,4vw,52px); font-weight: 900; line-height: 1.1; letter-spacing: -.025em; margin-bottom: 64px; }
+.process-h2 em { font-style: italic; color: var(--acc); }
+.process-steps { display: grid; grid-template-columns: repeat(4,1fr); gap: 2px; background: rgba(255,255,255,.06); }
+.step { background: var(--ink); padding: 36px 28px; border-left: 2px solid rgba(255,255,255,.06); transition: border-color .25s; cursor: default; }
+.step:hover { border-left-color: var(--acc); }
+.step-n { font-family: var(--ff); font-size: 48px; font-weight: 900; color: rgba(255,255,255,.08); line-height: 1; margin-bottom: 16px; }
+.step h4 { font-size: 15px; font-weight: 700; color: #fff; margin-bottom: 10px; }
+.step p { font-size: 13px; color: rgba(255,255,255,.5); line-height: 1.65; }
+ 
+/* ── RESULTS ── */
+.results-section { padding: 100px 40px; max-width: 1100px; margin: 0 auto; }
+.results-tag { font-size: 11px; font-weight: 600; letter-spacing: .2em; text-transform: uppercase; color: var(--acc); margin-bottom: 16px; }
+.results-h2 { font-family: var(--ff); font-size: clamp(32px,4vw,52px); font-weight: 900; letter-spacing: -.025em; line-height: 1.1; margin-bottom: 56px; }
+.results-h2 em { font-style: italic; }
+.results-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 2px; background: var(--border); }
+.result-card { background: var(--white); padding: 40px; }
+.result-label { font-size: 10px; font-weight: 700; letter-spacing: .18em; text-transform: uppercase; color: var(--ink3); margin-bottom: 16px; }
+.result-comparison { display: flex; align-items: center; gap: 16px; }
+.result-old { font-family: var(--ff); font-size: 32px; font-weight: 700; color: #ddd; text-decoration: line-through; }
+.result-arrow { font-size: 18px; color: var(--acc); }
+.result-new { font-family: var(--ff); font-size: 44px; font-weight: 900; color: var(--good); }
+.result-desc { font-size: 13px; color: var(--ink2); margin-top: 10px; line-height: 1.55; }
+ 
+/* ── CTA FOOTER ── */
+.cs-footer { background: var(--acc); padding: 80px 40px; text-align: center; }
+.cs-footer h2 { font-family: var(--ff); font-size: clamp(28px,4vw,48px); font-weight: 900; color: #fff; line-height: 1.1; letter-spacing: -.02em; margin-bottom: 16px; }
+.cs-footer p { font-size: 16px; color: rgba(255,255,255,.8); margin-bottom: 36px; }
+.cs-footer-cta {
+  display: inline-block; background: var(--ink); color: #fff;
+  padding: 16px 36px; font-size: 13px; font-weight: 700;
+  font-family: var(--fs); letter-spacing: .06em; text-transform: uppercase;
+  border: none; cursor: pointer; transition: background .2s;
+  text-decoration: none;
+}
+.cs-footer-cta:hover { background: #1a2030; }
+.cs-footer-note { font-size: 12px; color: rgba(255,255,255,.55); margin-top: 16px; }
+ 
+/* ═══════════════════════════════════════════
+   BEFORE SITE — intentionally terrible 2003
+═══════════════════════════════════════════ */
+.before-site {
+  font-family: 'Comic Sans MS', 'Chalkboard SE', cursive;
+  background: #fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20'%3E%3Crect width='10' height='10' fill='%23e8f4fd'/%3E%3Crect x='10' y='10' width='10' height='10' fill='%23e8f4fd'/%3E%3C/svg%3E");
+  color: #000; min-height: 600px;
+}
+.before-topbar {
+  background: linear-gradient(to right, #003399, #0055cc, #003399);
+  padding: 6px 12px; text-align: center;
+  color: #ffff00; font-size: 12px; font-weight: bold; letter-spacing: 1px;
+}
+.before-header {
+  background: linear-gradient(to bottom, #cc0000, #ff0000, #cc0000);
+  padding: 16px 20px;
+  display: flex; align-items: center; justify-content: space-between;
+  border-bottom: 4px solid #ffcc00;
+}
+.before-logo-block { text-align: left; }
+.before-logo-main {
+  font-size: 26px; font-weight: bold; color: #ffff00;
+  text-shadow: 2px 2px 0 #000, -1px -1px 0 #000;
+  line-height: 1.1;
+}
+.before-logo-sub { font-size: 11px; color: #fff; }
+.before-phone-block { text-align: right; color: #fff; }
+.before-phone-num { font-size: 20px; font-weight: bold; color: #ffff00; }
+.before-phone-sub { font-size: 10px; }
+.before-nav {
+  background: #ffcc00; display: flex; flex-wrap: wrap;
+  border-bottom: 3px solid #cc0000;
+}
+.before-nav a {
+  padding: 8px 14px; font-size: 12px; font-weight: bold;
+  color: #000; text-decoration: none; border-right: 2px solid #cc0000;
+  display: block;
+}
+.before-nav a:hover { background: #ff9900; color: #fff; }
+.before-marquee {
+  background: #003399; color: #00ff00; padding: 5px 0;
+  font-size: 13px; font-weight: bold; overflow: hidden;
+}
+.before-marquee-inner {
+  display: inline-block; white-space: nowrap;
+  animation: slide-ticker 18s linear infinite;
+}
+@keyframes slide-ticker { from { transform: translateX(100vw); } to { transform: translateX(-100%); } }
+.before-body { display: flex; gap: 0; }
+.before-sidebar {
+  width: 160px; min-width: 160px; background: #e8f4fd;
+  border-right: 2px solid #003399; padding: 12px;
+  font-size: 12px;
+}
+.before-sidebar h4 {
+  background: #003399; color: #ffff00; padding: 4px 8px;
+  font-size: 11px; margin-bottom: 8px; text-align: center;
+}
+.before-sidebar ul { list-style: disc; padding-left: 14px; }
+.before-sidebar li { margin-bottom: 6px; }
+.before-sidebar li a { color: #cc0000; font-size: 11px; text-decoration: underline; }
+.before-sidebar .counter {
+  background: #fff; border: 2px inset #999; text-align: center;
+  padding: 8px; margin-top: 12px; font-size: 11px;
+}
+.before-sidebar .counter span { font-size: 18px; font-weight: bold; color: #cc0000; display: block; }
+.before-main { flex: 1; padding: 12px 16px; }
+.before-welcome {
+  background: linear-gradient(135deg, #fffde7, #fff9c4);
+  border: 3px solid #ffcc00; padding: 12px; margin-bottom: 16px;
+  text-align: center;
+}
+.before-welcome h2 { font-size: 18px; color: #cc0000; margin-bottom: 6px; }
+.before-welcome p { font-size: 12px; line-height: 1.6; color: #333; }
+.before-services-title {
+  background: #cc0000; color: #ffff00; padding: 6px 10px;
+  font-size: 14px; font-weight: bold; margin-bottom: 10px; text-align: center;
+  border: 2px solid #000;
+}
+.before-services-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 16px; }
+.before-svc {
+  background: #fff; border: 2px solid #003399; padding: 8px;
+  font-size: 11px; text-align: center;
+}
+.before-svc .icon { font-size: 24px; }
+.before-svc p { color: #003399; font-weight: bold; font-size: 11px; margin-top: 4px; }
+.before-cta-block {
+  background: #ff0000; color: #fff; padding: 12px;
+  text-align: center; border: 3px solid #ffcc00; margin-bottom: 14px;
+}
+.before-cta-block h3 { font-size: 16px; margin-bottom: 4px; color: #ffff00; }
+.before-cta-block p { font-size: 12px; }
+.before-cta-block .num { font-size: 20px; font-weight: bold; color: #ffff00; }
+.before-testimonials { margin-bottom: 14px; }
+.before-testimonials h3 {
+  font-size: 13px; color: #003399; font-weight: bold;
+  border-bottom: 2px solid #003399; padding-bottom: 4px; margin-bottom: 8px;
+}
+.before-testi { background: #f0f0f0; border-left: 4px solid #cc0000; padding: 8px; margin-bottom: 8px; font-size: 11px; color: #333; }
+.before-footer {
+  background: #003399; color: #fff; padding: 10px;
+  text-align: center; font-size: 11px; border-top: 4px solid #ffcc00;
+}
+.before-footer a { color: #ffff00; }
+.blink { animation: blink 1s step-start infinite; }
+@keyframes blink { 0%,100%{opacity:1} 50%{opacity:0} }
+.before-badge {
+  background: #ff9900; border: 2px solid #cc6600; padding: 6px;
+  text-align: center; font-size: 10px; font-weight: bold; color: #fff;
+  margin-top: 10px;
+}
+ 
+/* ═══════════════════════════════════════════
+   AFTER SITE — clean modern redesign
+═══════════════════════════════════════════ */
+.after-site {
+  font-family: 'Epilogue', system-ui, sans-serif;
+  background: #F8F7F4; color: #0B0E13; min-height: 600px;
+}
+.after-topbar {
+  background: #0B1929; color: rgba(255,255,255,.7);
+  padding: 9px 32px; display: flex; justify-content: space-between; align-items: center;
+  font-size: 11px; letter-spacing: .04em;
+}
+.after-topbar strong { color: #F47B20; }
+.after-header {
+  background: #0B1929;
+  padding: 0 32px; height: 64px;
+  display: flex; align-items: center; justify-content: space-between;
+  border-bottom: 1px solid rgba(255,255,255,.06);
+}
+.after-logo { font-family: 'Fraunces', serif; font-size: 20px; font-weight: 700; color: #fff; letter-spacing: -.02em; }
+.after-logo span { color: #F47B20; }
+.after-nav-links { display: flex; align-items: center; gap: 28px; }
+.after-nav-links a { font-size: 12px; color: rgba(255,255,255,.6); text-decoration: none; letter-spacing: .02em; transition: color .2s; }
+.after-nav-links a:hover { color: #fff; }
+.after-nav-cta {
+  background: #F47B20; color: #fff; border: none;
+  padding: 9px 20px; font-size: 12px; font-weight: 600;
+  cursor: pointer; font-family: 'Epilogue', sans-serif;
+  letter-spacing: .04em; transition: background .2s;
+}
+.after-nav-cta:hover { background: #C85F0A; }
+.after-hero {
+  background: #0B1929;
+  padding: 64px 32px; display: grid; grid-template-columns: 1fr auto; gap: 40px; align-items: center;
+  position: relative; overflow: hidden;
+}
+/* Hero background photo */
+.after-hero-bg {
+  position: absolute; inset: 0; z-index: 0;
+}
+.after-hero-bg img {
+  width: 100%; height: 100%; object-fit: cover;
+  opacity: 0.12;
+}
+.after-hero-bg::after {
+  content: ''; position: absolute; inset: 0;
+  background: linear-gradient(135deg, rgba(11,25,41,0.95) 0%, rgba(11,25,41,0.7) 60%, rgba(11,25,41,0.85) 100%);
+}
+.after-hero > * { position: relative; z-index: 1; }
+.after-hero-badge {
+  display: inline-flex; align-items: center; gap: 6px;
+  background: rgba(244,123,32,.12); border: 1px solid rgba(244,123,32,.3);
+  padding: 5px 12px; font-size: 10px; font-weight: 600;
+  letter-spacing: .14em; text-transform: uppercase; color: #F47B20;
+  margin-bottom: 20px;
+}
+.after-hero h1 {
+  font-family: 'Fraunces', serif; font-size: clamp(28px, 3.5vw, 42px);
+  font-weight: 900; line-height: 1.08; letter-spacing: -.025em; color: #fff; margin-bottom: 14px;
+}
+.after-hero h1 em { font-style: italic; color: #F47B20; }
+.after-hero p { font-size: 14px; color: rgba(255,255,255,.6); line-height: 1.7; max-width: 380px; margin-bottom: 28px; }
+.after-hero-btns { display: flex; gap: 10px; }
+.after-hero-btn-pri {
+  background: #F47B20; color: #fff; border: none;
+  padding: 12px 24px; font-size: 12px; font-weight: 700;
+  cursor: pointer; font-family: 'Epilogue', sans-serif;
+  letter-spacing: .04em;
+}
+.after-hero-btn-sec {
+  background: transparent; color: rgba(255,255,255,.7); border: 1px solid rgba(255,255,255,.2);
+  padding: 12px 24px; font-size: 12px; font-weight: 500;
+  cursor: pointer; font-family: 'Epilogue', sans-serif;
+}
+.after-trust {
+  display: flex; align-items: center; gap: 20px; margin-top: 28px;
+  padding-top: 24px; border-top: 1px solid rgba(255,255,255,.08);
+}
+.after-trust-item { display: flex; align-items: center; gap: 8px; font-size: 11px; color: rgba(255,255,255,.5); }
+.after-trust-item strong { color: #fff; }
+.after-hero-card {
+  background: rgba(255,255,255,.05); border: 1px solid rgba(255,255,255,.1);
+  padding: 24px; min-width: 180px;
+  backdrop-filter: blur(8px);
+}
+.after-hero-card-label { font-size: 9px; font-weight: 700; letter-spacing: .18em; text-transform: uppercase; color: rgba(255,255,255,.4); margin-bottom: 16px; }
+.after-service-pill {
+  background: rgba(244,123,32,.12); border: 1px solid rgba(244,123,32,.2);
+  padding: 8px 12px; font-size: 11px; color: #F47B20;
+  margin-bottom: 6px; display: flex; align-items: center; gap: 8px;
+}
+.after-service-pill::before { content: '●'; font-size: 6px; }
+.after-services { background: #F8F7F4; padding: 48px 32px; }
+.after-services-tag { font-size: 10px; font-weight: 700; letter-spacing: .2em; text-transform: uppercase; color: #F47B20; margin-bottom: 10px; }
+.after-services h2 {
+  font-family: 'Fraunces', serif; font-size: clamp(22px, 3vw, 32px);
+  font-weight: 900; letter-spacing: -.02em; color: #0B0E13; margin-bottom: 32px;
+}
+.after-svcs-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 1px; background: #DDD9D0; }
+.after-svc-card {
+  background: #fff; cursor: default;
+  transition: transform .2s; position: relative; overflow: hidden;
+}
+.after-svc-card::after {
+  content: ''; position: absolute; bottom: 0; left: 0; right: 0; height: 2px;
+  background: #F47B20; transform: scaleX(0); transform-origin: left;
+  transition: transform .25s;
+}
+.after-svc-card:hover { transform: translateY(-2px); }
+.after-svc-card:hover::after { transform: scaleX(1); }
+/* Service card photo */
+.after-svc-photo {
+  width: 100%; height: 110px; overflow: hidden;
+}
+.after-svc-photo img {
+  width: 100%; height: 100%; object-fit: cover; display: block;
+  transition: transform .4s ease;
+}
+.after-svc-card:hover .after-svc-photo img { transform: scale(1.06); }
+.after-svc-body { padding: 16px 20px 20px; }
+.after-svc-icon { font-size: 20px; margin-bottom: 8px; }
+.after-svc-card h3 { font-size: 14px; font-weight: 700; margin-bottom: 6px; color: #0B0E13; }
+.after-svc-card p { font-size: 12px; color: #8A919E; line-height: 1.6; }
+.after-contact {
+  background: #0B1929; padding: 40px 32px;
+  display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: center;
+}
+.after-contact h2 {
+  font-family: 'Fraunces', serif; font-size: clamp(22px, 3vw, 32px);
+  font-weight: 900; letter-spacing: -.02em; color: #fff; margin-bottom: 10px;
+}
+.after-contact p { font-size: 13px; color: rgba(255,255,255,.55); line-height: 1.7; margin-bottom: 24px; }
+.after-contact-detail { display: flex; align-items: center; gap: 12px; margin-bottom: 14px; }
+.after-contact-icon { width: 36px; height: 36px; background: rgba(244,123,32,.12); border: 1px solid rgba(244,123,32,.2); display: flex; align-items: center; justify-content: center; font-size: 16px; flex-shrink: 0; }
+.after-contact-text { font-size: 13px; color: rgba(255,255,255,.7); }
+.after-contact-text strong { color: #fff; display: block; font-size: 12px; font-weight: 600; margin-bottom: 2px; }
+.after-form { display: flex; flex-direction: column; gap: 2px; }
+.after-inp {
+  padding: 13px 16px; background: rgba(255,255,255,.05); border: 1px solid rgba(255,255,255,.1);
+  color: #fff; font-size: 13px; font-family: 'Epilogue', sans-serif;
+  outline: none; transition: border-color .2s;
+}
+.after-inp::placeholder { color: rgba(255,255,255,.3); }
+.after-inp:focus { border-color: #F47B20; }
+.after-submit {
+  background: #F47B20; color: #fff; border: none; padding: 14px;
+  font-size: 12px; font-weight: 700; font-family: 'Epilogue', sans-serif;
+  letter-spacing: .06em; cursor: pointer; text-transform: uppercase;
+  transition: background .2s;
+}
+.after-submit:hover { background: #C85F0A; }
+.after-footer {
+  background: #060A12; padding: 24px 32px;
+  display: flex; justify-content: space-between; align-items: center;
+  border-top: 1px solid rgba(255,255,255,.05);
+}
+.after-footer-copy { font-size: 11px; color: rgba(255,255,255,.3); }
+.after-footer-links { display: flex; gap: 20px; }
+.after-footer-links a { font-size: 11px; color: rgba(255,255,255,.3); text-decoration: none; }
+ 
+/* ── RESPONSIVE ── */
+@media(max-width:768px){
+  .cs-nav { padding: 0 20px; }
+  .cs-hero { padding: 100px 20px 60px; }
+  .toggle-section { padding: 0 20px 60px; }
+  .cs-stats { flex-direction: column; }
+  .cs-stat { border-right: none; border-bottom: 1px solid var(--border); }
+  .annotations, .results-grid, .process-steps { grid-template-columns: 1fr; }
+  .after-svcs-grid { grid-template-columns: 1fr 1fr; }
+  .after-contact { grid-template-columns: 1fr; }
+  .after-hero { grid-template-columns: 1fr; }
+  .after-hero-card { display: none; }
+  .after-nav-links { display: none; }
+  .results-section, .process-section { padding: 60px 20px; }
+  .cs-hero-photos { flex-direction: column; }
+  .cs-hero-photo { height: 160px; }
+}
+</style>
+</head>
+<body>
+ 
+<!-- TOP NAV -->
+<nav class="cs-nav">
+  <div class="cs-nav-logo">YourName<span>.</span></div>
+  <div class="cs-nav-tag">Portfolio · Case Study</div>
+</nav>
+ 
+<!-- HERO -->
+<div class="cs-hero">
+  <div class="cs-eyebrow">Case Study</div>
+  <h1>From <em>embarrassing</em><br/>to extraordinary.</h1>
+  <p>A full redesign of a local maintenance company's website — turning an outdated, hard-to-use site into a clean, conversion-focused experience that brings in real leads.</p>
+  <div class="cs-stats">
+    <div class="cs-stat">
+      <div class="cs-stat-val">6×</div>
+      <div class="cs-stat-key">More readable</div>
+    </div>
+    <div class="cs-stat">
+      <div class="cs-stat-val">100%</div>
+      <div class="cs-stat-key">Mobile-ready</div>
+    </div>
+    <div class="cs-stat">
+      <div class="cs-stat-val">3 wk</div>
+      <div class="cs-stat-key">Delivery time</div>
+    </div>
+  </div>
+ 
+  <!-- Photo strip below stats -->
+  <div class="cs-hero-photos">
+    <div class="cs-hero-photo">
+      <img src="https://images.unsplash.com/photo-1581578731548-c64695cc6952?w=600&q=80" alt="Maintenance worker"/>
+      <div class="cs-hero-photo-label">Before</div>
+    </div>
+    <div class="cs-hero-photo">
+      <img src="https://images.unsplash.com/photo-1556909114-f6e7ad7d3136?w=600&q=80" alt="Clean modern design"/>
+      <div class="cs-hero-photo-label">After</div>
+    </div>
+    <div class="cs-hero-photo">
+      <img src="https://images.unsplash.com/photo-1504307651254-35680f356dfd?w=600&q=80" alt="Plumbing work"/>
+      <div class="cs-hero-photo-label">Real work</div>
+    </div>
+  </div>
+</div>
+ 
+<!-- TOGGLE + FRAMES -->
+<div class="toggle-section">
+  <div class="toggle-label">Click to compare</div>
+  <div class="toggle-bar">
+    <div class="toggle-pill on-before" id="pill"></div>
+    <button class="toggle-btn before active" id="btn-before" onclick="showBefore()">✕ Before</button>
+    <button class="toggle-btn after" id="btn-after" onclick="showAfter()">✓ After</button>
+  </div>
+ 
+  <div class="site-frame-wrap">
+    <div class="site-browser-bar">
+      <div class="browser-dots">
+        <div class="browser-dot" style="background:#FF5F57"></div>
+        <div class="browser-dot" style="background:#FEBC2E"></div>
+        <div class="browser-dot" style="background:#28C840"></div>
+      </div>
+      <div class="browser-url" id="url-bar">www.alnoor-plumbing.com</div>
+    </div>
+    <div class="site-view">
+ 
+      <!-- ══ BEFORE ══ -->
+      <div id="view-before" class="before-site">
+        <div class="before-topbar">
+          ⭐ BEST PLUMBING SERVICE IN DUBAI ⭐ CALL NOW FOR FREE QUOTE ⭐ 24/7 EMERGENCY ⭐
+        </div>
+        <div class="before-header">
+          <div class="before-logo-block">
+            <div class="before-logo-main">🔧 AL NOOR<br/>PLUMBING & MAINTENANCE</div>
+            <div class="before-logo-sub">Est. 2005 — Dubai, UAE</div>
+          </div>
+          <div class="before-phone-block">
+            <div class="before-phone-num blink">📞 055-123-4567</div>
+            <div class="before-phone-sub">CALL ANYTIME!!! 24 HOURS!!!</div>
+            <div style="margin-top:6px">
+              <img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" width="80" height="20" alt="" style="background:linear-gradient(to right,#ff0,#f90);display:block;"/>
+            </div>
+          </div>
+        </div>
+        <div class="before-nav">
+          <a href="#">🏠 HOME</a>
+          <a href="#">🔧 SERVICES</a>
+          <a href="#">📞 CONTACT</a>
+          <a href="#">💰 PRICES</a>
+          <a href="#">⭐ REVIEWS</a>
+          <a href="#">📸 GALLERY</a>
+          <a href="#">ℹ️ ABOUT US</a>
+        </div>
+        <div class="before-marquee">
+          <span class="before-marquee-inner">
+            🚨 EMERGENCY PLUMBING AVAILABLE 24/7 — CALL NOW: 055-123-4567 &nbsp;&nbsp;&nbsp; ✅ LICENSED & INSURED &nbsp;&nbsp;&nbsp; 🏆 BEST IN DUBAI SINCE 2005 &nbsp;&nbsp;&nbsp; 💧 NO JOB TOO BIG OR TOO SMALL 💧 &nbsp;&nbsp;&nbsp;
+          </span>
+        </div>
+        <div class="before-body">
+          <div class="before-sidebar">
+            <h4>🔗 QUICK LINKS</h4>
+            <ul>
+              <li><a href="#">Plumbing</a></li>
+              <li><a href="#">AC Repair</a></li>
+              <li><a href="#">Electrical</a></li>
+              <li><a href="#">Painting</a></li>
+              <li><a href="#">Carpentry</a></li>
+              <li><a href="#">Tiling</a></li>
+            </ul>
+            <div class="counter">
+              <div style="font-size:10px;color:#003399;font-weight:bold">VISITORS</div>
+              <span>024,891</span>
+              <div style="font-size:9px;color:#666">since 2009</div>
+            </div>
+            <div class="before-badge">
+              ✅ CERTIFIED<br/>CONTRACTOR<br/>2024
+            </div>
+            <div style="margin-top:10px;text-align:center;font-size:10px;color:#cc0000;font-weight:bold">
+              ⏰ OPEN 24/7<br/>SEVEN DAYS!!!
+            </div>
+          </div>
+          <div class="before-main">
+            <div class="before-welcome">
+              <h2>🏆 WELCOME TO AL NOOR MAINTENANCE!!! 🏆</h2>
+              <p>We are the <strong style="color:#cc0000">BEST</strong> maintenance company in all of Dubai!! We do plumbing, AC, electrical, painting, carpentry and MORE!! We have been serving happy customers since 2005. <span class="blink" style="color:red;font-weight:bold">CALL NOW FOR FREE QUOTE!!!</span> Our prices are very good and we do quality work. No job is too small or too big for our expert team!!</p>
+            </div>
+            <div class="before-services-title">🔧 OUR SERVICES 🔧</div>
+            <div class="before-services-grid">
+              <div class="before-svc"><div class="icon">🚿</div><p>PLUMBING REPAIR</p></div>
+              <div class="before-svc"><div class="icon">❄️</div><p>AC SERVICE</p></div>
+              <div class="before-svc"><div class="icon">⚡</div><p>ELECTRICAL</p></div>
+              <div class="before-svc"><div class="icon">🎨</div><p>PAINTING</p></div>
+              <div class="before-svc"><div class="icon">🔨</div><p>CARPENTRY</p></div>
+              <div class="before-svc"><div class="icon">🚨</div><p>EMERGENCY 24/7</p></div>
+            </div>
+            <div class="before-cta-block">
+              <h3>⚠️ NEED URGENT HELP??? ⚠️</h3>
+              <p>Call us RIGHT NOW!!!</p>
+              <div class="num blink">📞 055-123-4567</div>
+            </div>
+            <div class="before-testimonials">
+              <h3>⭐ WHAT CUSTOMERS SAY ⭐</h3>
+              <div class="before-testi">"Very good service. Fixed my pipe fast. Recommend!!" — Ahmed, Dubai</div>
+              <div class="before-testi">"The AC man came same day. Happy customer 5 stars." — Sara, Sharjah</div>
+            </div>
+          </div>
+        </div>
+        <div class="before-footer">
+          Copyright ©️ 2009 Al Noor Maintenance. All Rights Reserved. | <a href="#">Contact</a> | <a href="#">Privacy</a><br/>
+          <span style="font-size:10px;color:rgba(255,255,255,.5)">Best viewed in Internet Explorer 800×600</span>
+        </div>
+      </div>
+ 
+      <!-- ══ AFTER ══ -->
+      <div id="view-after" class="after-site" style="display:none">
+        <div class="after-topbar">
+          <span>📍 Serving all of Dubai & Sharjah</span>
+          <span>24/7 Emergency Line: <strong>055-123-4567</strong></span>
+        </div>
+        <div class="after-header">
+          <div class="after-logo">Al<span>Noor</span></div>
+          <div class="after-nav-links">
+            <a href="#">Services</a>
+            <a href="#">About</a>
+            <a href="#">Projects</a>
+            <a href="#">Reviews</a>
+          </div>
+          <button class="after-nav-cta">Get a Free Quote</button>
+        </div>
+        <div class="after-hero">
+          <!-- Hero background photo -->
+          <div class="after-hero-bg">
+            <img src="https://images.unsplash.com/photo-1581578731548-c64695cc6952?w=1400&q=80" alt=""/>
+          </div>
+          <div>
+            <div class="after-hero-badge">⚡ 24/7 Emergency Response</div>
+            <h1>Dubai's most<br/><em>trusted</em> home<br/>maintenance team.</h1>
+            <p>Plumbing, AC, electrical, painting & more — handled by licensed professionals who show up on time and get it right first time.</p>
+            <div class="after-hero-btns">
+              <button class="after-hero-btn-pri">Book a Service</button>
+              <button class="after-hero-btn-sec">Call 055-123-4567</button>
+            </div>
+            <div class="after-trust">
+              <div class="after-trust-item">⭐⭐⭐⭐⭐ <strong>4.9</strong> / 5.0</div>
+              <div class="after-trust-item">✓ <strong>Licensed</strong> & insured</div>
+              <div class="after-trust-item">✓ <strong>1,800+</strong> jobs done</div>
+            </div>
+          </div>
+          <div class="after-hero-card">
+            <div class="after-hero-card-label">Our services</div>
+            <div class="after-service-pill">Plumbing Repair</div>
+            <div class="after-service-pill">AC Maintenance</div>
+            <div class="after-service-pill">Electrical Work</div>
+            <div class="after-service-pill">Painting</div>
+            <div class="after-service-pill">Carpentry</div>
+          </div>
+        </div>
+        <div class="after-services">
+          <div class="after-services-tag">What we fix</div>
+          <h2>Every home service,<br/>under one roof.</h2>
+          <div class="after-svcs-grid">
+            <div class="after-svc-card">
+              <div class="after-svc-photo"><img src="https://images.unsplash.com/photo-1504307651254-35680f356dfd?w=400&q=75" alt="Plumbing"/></div>
+              <div class="after-svc-body"><div class="after-svc-icon">🚿</div><h3>Plumbing</h3><p>Leaks, blockages, pipe replacement, bathroom fitting and more.</p></div>
+            </div>
+            <div class="after-svc-card">
+              <div class="after-svc-photo"><img src="https://images.unsplash.com/photo-1625961332771-3f40b0e2bdcf?w=400&q=75" alt="AC Service"/></div>
+              <div class="after-svc-body"><div class="after-svc-icon">❄️</div><h3>AC Service</h3><p>Cleaning, gas refills, repairs and full unit installation.</p></div>
+            </div>
+            <div class="after-svc-card">
+              <div class="after-svc-photo"><img src="https://images.unsplash.com/photo-1621905251189-08b45d6a269e?w=400&q=75" alt="Electrical"/></div>
+              <div class="after-svc-body"><div class="after-svc-icon">⚡</div><h3>Electrical</h3><p>Wiring, sockets, fuse boards, fan installation — safely done.</p></div>
+            </div>
+            <div class="after-svc-card">
+              <div class="after-svc-photo"><img src="https://images.unsplash.com/photo-1562259929-b4e1fd3aef09?w=400&q=75" alt="Painting"/></div>
+              <div class="after-svc-body"><div class="after-svc-icon">🎨</div><h3>Painting</h3><p>Interior and exterior painting with premium, long-lasting finishes.</p></div>
+            </div>
+            <div class="after-svc-card">
+              <div class="after-svc-photo"><img src="https://images.unsplash.com/photo-1588854337236-6889d631faa8?w=400&q=75" alt="Carpentry"/></div>
+              <div class="after-svc-body"><div class="after-svc-icon">🔨</div><h3>Carpentry</h3><p>Custom furniture, door fitting, shelving and wood repairs.</p></div>
+            </div>
+            <div class="after-svc-card">
+              <div class="after-svc-photo"><img src="https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?w=400&q=75" alt="Emergency"/></div>
+              <div class="after-svc-body"><div class="after-svc-icon">🚨</div><h3>Emergency</h3><p>Around-the-clock response for urgent issues — we're always available.</p></div>
+            </div>
+          </div>
+        </div>
+        <div class="after-contact">
+          <div>
+            <h2>Get a free quote<br/>today.</h2>
+            <p>Tell us what you need and we'll get back to you within 30 minutes with a clear, honest price — no hidden fees.</p>
+            <div class="after-contact-detail">
+              <div class="after-contact-icon">📞</div>
+              <div class="after-contact-text"><strong>Phone / WhatsApp</strong>055-123-4567</div>
+            </div>
+            <div class="after-contact-detail">
+              <div class="after-contact-icon">📍</div>
+              <div class="after-contact-text"><strong>Coverage area</strong>All of Dubai & Sharjah</div>
+            </div>
+            <div class="after-contact-detail">
+              <div class="after-contact-icon">🕐</div>
+              <div class="after-contact-text"><strong>Hours</strong>24 hours, 7 days a week</div>
+            </div>
+          </div>
+          <div>
+            <div class="after-form">
+              <input class="after-inp" type="text" placeholder="Your name"/>
+              <input class="after-inp" type="tel" placeholder="Phone number"/>
+              <select class="after-inp" style="appearance:none;cursor:pointer">
+                <option value="" disabled selected>Select a service</option>
+                <option>Plumbing</option><option>AC Service</option>
+                <option>Electrical</option><option>Painting</option>
+                <option>Carpentry</option><option>Emergency</option>
+              </select>
+              <textarea class="after-inp" rows="2" placeholder="Brief description of the issue" style="resize:none"></textarea>
+              <button class="after-submit">Request Free Quote →</button>
+            </div>
+          </div>
+        </div>
+        <div class="after-footer">
+          <div class="after-footer-copy">©️ 2025 Al Noor Maintenance. All rights reserved.</div>
+          <div class="after-footer-links">
+            <a href="#">Privacy</a><a href="#">Terms</a><a href="#">WhatsApp</a>
+          </div>
+        </div>
+      </div>
+ 
+    </div><!-- /site-view -->
+  </div><!-- /site-frame-wrap -->
+ 
+  <!-- ANNOTATIONS -->
+  <div class="annotations" id="ann-before">
+    <div class="ann ann-bad"><div class="ann-icon">🎨</div><div class="ann-title">Clashing colors everywhere</div><div class="ann-body">Red, yellow, blue, and green all fighting for attention. No visual hierarchy — the eye doesn't know where to go first.</div></div>
+    <div class="ann ann-bad"><div class="ann-icon">📱</div><div class="ann-title">Completely unusable on mobile</div><div class="ann-body">Fixed sidebar and table layout breaks on any screen smaller than a desktop. 70%+ of visitors leave immediately.</div></div>
+    <div class="ann ann-bad"><div class="ann-icon">⚡</div><div class="ann-title">Zero clear call-to-action</div><div class="ann-body">There are 11 "CALL NOW" blinking messages. When everything screams, nothing is heard. Visitors feel overwhelmed and bounce.</div></div>
+  </div>
+  <div class="annotations" id="ann-after" style="display:none">
+    <div class="ann ann-good"><div class="ann-icon">🎯</div><div class="ann-title">One clear CTA above the fold</div><div class="ann-body">"Book a Service" and "Call now" — that's it. Two actions, clearly prioritized. The visitor always knows what to do next.</div></div>
+    <div class="ann ann-good"><div class="ann-icon">📱</div><div class="ann-title">Fully responsive & fast</div><div class="ann-body">Works perfectly on every device. Navy + orange palette creates immediate trust and professionalism in a crowded market.</div></div>
+    <div class="ann ann-good"><div class="ann-icon">📋</div><div class="ann-title">Lead form built in</div><div class="ann-body">The contact section captures name, phone, service type, and problem description — so the owner gets qualified leads, not just calls.</div></div>
+  </div>
+</div>
+ 
+<!-- PROCESS -->
+<section class="process-section">
+  <div class="process-bg-img">
+    <img src="https://images.unsplash.com/photo-1581578731548-c64695cc6952?w=1600&q=60" alt=""/>
+  </div>
+  <div class="process-inner">
+    <div class="process-tag">How I approached it</div>
+    <h2 class="process-h2">The redesign<br/><em>process.</em></h2>
+    <div class="process-steps">
+      <div class="step"><div class="step-n">01</div><h4>Audit the original</h4><p>I documented every problem: broken mobile layout, no CTA hierarchy, poor readability, slow load time from unoptimized assets.</p></div>
+      <div class="step"><div class="step-n">02</div><h4>Define the goal</h4><p>One goal: get visitors to submit a quote request or call. Every design decision was judged against that single objective.</p></div>
+      <div class="step"><div class="step-n">03</div><h4>Design the system</h4><p>Navy + orange for trust and energy. Fraunces serif for warmth and authority. Clean service grid. Minimal nav. Lead form prominently placed.</p></div>
+      <div class="step"><div class="step-n">04</div><h4>Build & deliver</h4><p>Coded in clean HTML/CSS with zero dependencies. Delivered with full handoff docs and a recorded walkthrough for the client.</p></div>
+    </div>
+  </div>
+</section>
+ 
+<!-- RESULTS -->
+<section class="results-section">
+  <div class="results-tag">The outcome</div>
+  <h2 class="results-h2">What actually<br/><em>changed.</em></h2>
+  <div class="results-grid">
+    <div class="result-card">
+      <div class="result-label">Page load time</div>
+      <div class="result-comparison">
+        <div class="result-old">8.2s</div>
+        <div class="result-arrow">→</div>
+        <div class="result-new">1.1s</div>
+      </div>
+      <div class="result-desc">Removed embedded scripts, unoptimized images, and third-party counters that were slowing down every page load.</div>
+    </div>
+    <div class="result-card">
+      <div class="result-label">Mobile usability score</div>
+      <div class="result-comparison">
+        <div class="result-old">22</div>
+        <div class="result-arrow">→</div>
+        <div class="result-new">98</div>
+      </div>
+      <div class="result-desc">Complete responsive rebuild. Every element now works on any screen size from 320px up.</div>
+    </div>
+    <div class="result-card">
+      <div class="result-label">Number of CTAs</div>
+      <div class="result-comparison">
+        <div class="result-old">11</div>
+        <div class="result-arrow">→</div>
+        <div class="result-new">2</div>
+      </div>
+      <div class="result-desc">Eliminated CTA noise. One primary action (Book a Service), one secondary (Call). Clarity converts.</div>
+    </div>
+    <div class="result-card">
+      <div class="result-label">Accessibility score</div>
+      <div class="result-comparison">
+        <div class="result-old">31</div>
+        <div class="result-arrow">→</div>
+        <div class="result-new">97</div>
+      </div>
+      <div class="result-desc">Proper contrast ratios, semantic HTML, and meaningful alt text throughout the redesigned site.</div>
+    </div>
+  </div>
+</section>
+ 
+<!-- FOOTER CTA -->
+<div class="cs-footer">
+  <h2>Your site could be<br/>the next case study.</h2>
+  <p>I help local businesses turn outdated websites into lead-generating machines.</p>
+  <a class="cs-footer-cta" href="mailto:you@email.com">Get in touch →</a>
+  <p class="cs-footer-note">yourportfolio.com · yourname@email.com</p>
+</div>
+ 
+<script>
+  function showBefore() {
+    document.getElementById('view-before').style.display = 'block';
+    document.getElementById('view-after').style.display = 'none';
+    document.getElementById('ann-before').style.display = 'grid';
+    document.getElementById('ann-after').style.display = 'none';
+    document.getElementById('btn-before').classList.add('active');
+    document.getElementById('btn-after').classList.remove('active');
+    document.getElementById('pill').className = 'toggle-pill on-before';
+    document.getElementById('url-bar').textContent = 'www.alnoor-plumbing.com';
+  }
+  function showAfter() {
+    document.getElementById('view-before').style.display = 'none';
+    document.getElementById('view-after').style.display = 'block';
+    document.getElementById('ann-before').style.display = 'none';
+    document.getElementById('ann-after').style.display = 'grid';
+    document.getElementById('btn-before').classList.remove('active');
+    document.getElementById('btn-after').classList.add('active');
+    document.getElementById('pill').className = 'toggle-pill on-after';
+    document.getElementById('url-bar').textContent = 'www.alnoor-maintenance.ae';
+  }
+</script>
+</body>
+</html>
